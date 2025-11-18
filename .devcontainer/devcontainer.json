@@ -1,0 +1,57 @@
+{
+  "name": "Check Reactions Workflow",
+  "image": "mcr.microsoft.com/devcontainers/python:3.9",
+  
+  // Features to add to the dev container
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest"
+    }
+  },
+
+  // Configure tool-specific properties
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-python.black-formatter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.ruffEnabled": true,
+        "python.formatting.provider": "black",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        }
+      }
+    }
+  },
+
+  // Use 'postCreateCommand' to run commands after the container is created
+  "postCreateCommand": "pip install --user -r requirements.txt",
+
+  // Configure environment variables for development
+  "remoteEnv": {
+    "PYTHONUNBUFFERED": "1"
+  },
+
+  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root
+  // "remoteUser": "root",
+
+  // Forward ports for local development (if needed)
+  "forwardPorts": [],
+
+  // Set default shell to bash
+  "postAttachCommand": {
+    "welcome": "echo 'Welcome to Check Reactions Workflow Dev Container! Run: export SLACK_BOT_TOKEN=<your-token> && export SLACK_APP_TOKEN=<your-token> && python3 app.py'"
+  }
+}
+

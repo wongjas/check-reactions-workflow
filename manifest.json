@@ -1,0 +1,71 @@
+{
+  "display_information": {
+    "name": "Reaction Checker"
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": false,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": true
+    },
+    "bot_user": {
+      "display_name": "Reaction Checker",
+      "always_online": true
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "channels:history",
+        "reactions:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "function_executed"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": true,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false,
+    "hermes_app_type": "remote",
+    "function_runtime": "remote"
+  },
+  "functions": {
+    "check_reactions": {
+      "title": "Check for Green Checkmark",
+      "description": "Checks the last 100 messages in a channel for green checkmark emoji reactions and lists those without it",
+      "input_parameters": {
+        "channel_id": {
+          "type": "slack#/types/channel_id",
+          "title": "Channel",
+          "description": "Channel to check messages in",
+          "is_required": true,
+          "hint": "Select a channel to check",
+          "name": "channel_id"
+        }
+      },
+      "output_parameters": {
+        "message_count": {
+          "type": "number",
+          "title": "Messages without checkmark",
+          "description": "Number of messages without green checkmark",
+          "is_required": true,
+          "name": "message_count"
+        },
+        "message_list": {
+          "type": "string",
+          "title": "Message list",
+          "description": "Formatted list of messages without checkmark",
+          "is_required": true,
+          "name": "message_list"
+        }
+      }
+    }
+  }
+}
